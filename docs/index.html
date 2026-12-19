@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Peach Recorder documentation</title>
+<style>
+/* Układ: lewa kolumna z nawigacją, po prawej treść w wąskiej kolumnie; granat i czerwień z logo Peach Recorder */
+:root {
+  --navy: #14213D;
+  --red: #FF3B30;
+  --bg: #F4F6FA;
+  --panel: #FFFFFF;
+  --ink: #14213D;
+  --muted: #55627f;
+  --line: #d9deea;
+  --code: #eaeef7;
+  --note: #fff4d6;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1424; --panel: #151d33; --ink: #e8eaf0; --muted: #a6b0cc; --line: #2a3556; --code: #1d2745; --note: #3a3316; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1424; --panel: #151d33; --ink: #e8eaf0; --muted: #a6b0cc; --line: #2a3556; --code: #1d2745; --note: #3a3316; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; }
+a { color: #c4241a; text-underline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) a { color: #ff7a70; } }
+:root[data-theme="dark"] a { color: #ff7a70; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+.top { background: var(--navy); color: #fff; }
+.top-in { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: .2px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(255,59,48,.25); }
+.top .sub { color: #b8c2df; font-size: 14px; }
+.spacer { flex: 1; }
+.langs { display: flex; gap: 6px; }
+.langs button { font: inherit; font-size: 14px; background: transparent; color: #fff; border: 1px solid #5a6a97; padding: 4px 12px; border-radius: 6px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; align-items: start; }
+nav.toc { position: sticky; top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 8px; max-height: calc(100vh - 32px); overflow: auto; }
+nav.toc a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: 15px; }
+nav.toc a:hover { background: var(--code); }
+nav.toc .grp { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 10px 12px 4px; }
+main { min-width: 0; }
+main section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px 26px; margin-bottom: 18px; }
+h1 { font-size: 30px; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-size: 23px; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 3px solid var(--red); display: inline-block; text-wrap: balance; }
+h3 { font-size: 17px; margin: 20px 0 6px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 3px 0; }
+code, kbd { font-family: var(--mono); font-size: .92em; background: var(--code); padding: 1px 6px; border-radius: 4px; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; }
+pre { background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-family: var(--mono); font-size: 14px; }
+.note { background: var(--note); border-left: 4px solid var(--red); padding: 10px 14px; border-radius: 6px; margin: 14px 0; max-width: 78ch; }
+.tablewrap { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--code); font-weight: 600; }
+.tree { font-family: var(--mono); font-size: 14px; line-height: 1.5; }
+.lead { font-size: 18px; color: var(--muted); max-width: 70ch; }
+.badge { display: inline-block; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 99px; margin-right: 6px; }
+
+/* przełączanie języka */
+
+footer { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  nav.toc { position: static; max-height: none; }
+  main section { padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+<div class="top-in">
+<div class="brand"><span aria-hidden="true" class="dot"></span>Peach Recorder</div>
+<div class="sub">Program documentation</div>
+<div class="spacer"></div>
+
+</div>
+</header>
+<div class="wrap">
+<nav aria-label="Spis treści / Contents" class="toc">
+<div class="grp">Start</div>
+<a href="#o-programie">About</a>
+<a href="#instalacja">Installation</a>
+<a href="#pierwsze-nagranie">First recording</a>
+<div class="grp">Using Peach Recorder</div>
+<a href="#zakladki">Tabs</a>
+<a href="#ustawienia">Settings</a>
+<a href="#wyglad">Skins and language</a>
+<a href="#skroty">Keyboard shortcuts</a>
+<div class="grp">Data and help</div>
+<a href="#dane">Files and backup</a>
+<a href="#problemy">Troubleshooting</a>
+<a href="#wazne">Important information</a>
+<a href="#licencje">Licences and notices</a>
+</nav>
+<main>
+<section id="o-programie">
+<h1>Peach Recorder documentation</h1>
+
+<p class="lead">Peach Recorder is a Windows program that records live streams and keeps the recordings organised: a list of saved files with thumbnails, favourite channels, scheduled recordings and disk-space statistics.</p>
+<h2>About</h2>
+<p>Peach Recorder is a windowed front end for two well-known tools: <strong>yt-dlp</strong> (downloads the stream) and <strong>ffmpeg</strong> (saves and converts the video). It does not contain them. It supports the sites that yt-dlp supports; how well it works with a given site depends on yt-dlp and may change without notice.</p>
+<ul>
+<li>Several recordings at once, with pause, resume and a time limit.</li>
+<li>Automatic reconnection when a stream drops.</li>
+<li>Favourite channels with online status and automatic recording.</li>
+<li>Schedules: a recording starts at a chosen time, once or repeatedly.</li>
+<li>A Services tab with popular sites supported by yt-dlp and your own list of sites, each with an “Open” button.</li>
+<li>Each saved recording keeps a link to the profile it was recorded from (click it to open the page; right-click for more options).</li>
+<li>Four skins, five languages (English, Polish, German, Ukrainian, Russian), language changes without a restart.</li>
+<li>Runs in the background in the system tray, starts with Windows, optional password.</li>
+<li>Warnings before the disk fills up, clear explanations of common errors, optional notifications when a favourite channel goes online.</li>
+<li>Free and open source (GPLv3), no account, no ads, no data collection.</li>
+</ul>
+<p><strong>Requirements:</strong> Windows 10 or 11, 64-bit. No installer and no administrator rights needed.</p>
+
+</section>
+<section id="instalacja">
+
+<h2>Installation</h2>
+<p>Peach Recorder has no installer. It is a folder with a few files. Two of them (yt-dlp and ffmpeg) are separate programs by other authors that <strong>you must download yourself</strong> from their official sites.</p>
+<h3>Step 1. Create the program folder</h3>
+<p>For example <code>C:\PeachRecorder\Program</code>. By default recordings are saved in the <em>parent</em> folder (here <code>C:\PeachRecorder</code>), which keeps the program folder tidy. You can change the recordings folder in the program with the “Change folder…” button.</p>
+<h3>Step 2. Download yt-dlp</h3>
+<ol>
+<li>Open the releases page: <a href="https://github.com/yt-dlp/yt-dlp/releases/latest">github.com/yt-dlp/yt-dlp/releases/latest</a>.</li>
+<li>Download <code>yt-dlp.exe</code> (the “Windows x64” build). Direct link: <a href="https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe">yt-dlp.exe</a>.</li>
+<li>Copy it into the program folder.</li>
+</ol>
+<h3>Step 3. Download ffmpeg</h3>
+<ol>
+<li>Open <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev/ffmpeg/builds</a>.</li>
+<li>In the <strong>release builds</strong> section, download <code>ffmpeg-release-essentials.zip</code>. Do not choose the “git master” builds.</li>
+<li>Open the zip. Inside is a <code>bin</code> folder with <code>ffmpeg.exe</code>, <code>ffprobe.exe</code> and <code>ffplay.exe</code>.</li>
+<li>Copy <code>ffmpeg.exe</code> and <code>ffprobe.exe</code> into the program folder. <code>ffplay.exe</code> is not needed.</li>
+</ol>
+<p>An alternative source recommended by the yt-dlp authors is <a href="https://github.com/yt-dlp/FFmpeg-Builds">yt-dlp/FFmpeg-Builds</a>.</p>
+<h3>Step 4. Add Peach Recorder</h3>
+<p>Download <code>PeachRecorder.exe</code> from the <a href="https://github.com/Randroller79/PeachRecorder/releases">Releases page on GitHub</a> (the script version <code>PeachRecorder.bat</code> is in the project’s source files). Copy it into the program folder and double-click it. A start screen with the logo appears while the program loads. The program starts in English; you can change the language in Settings.</p>
+<h3>What the folder should look like</h3>
+<pre class="tree">C:\PeachRecorder\
+├─ Program\
+│  ├─ PeachRecorder.exe          the program
+│  ├─ yt-dlp.exe            required
+│  ├─ ffmpeg.exe            required
+│  ├─ ffprobe.exe           recommended (durations, thumbnails)
+│  └─ recordings_end.wav    optional custom sound
+└─ (recordings are saved here)</pre>
+<p>The program creates <code>settings.json</code>, <code>history.json</code>, <code>favorites.json</code>, <code>planned.json</code>, <code>sites.json</code> and the <code>thumbnails</code> folder by itself.</p>
+<div class="note"><strong>Download only from the official sites</strong> listed above. Executables from random websites may contain malware. Windows (SmartScreen) may ask for confirmation the first time you run an unsigned file: choose “More info”, then “Run anyway”.</div>
+<h3>Updating yt-dlp</h3>
+<p>Sites change often, so yt-dlp needs regular updates. Peach Recorder can do it for you: use the “yt-dlp update” button at the top of the window (or enable automatic updates in Settings). This works when <code>yt-dlp.exe</code> is in the program folder.</p>
+
+</section>
+<section id="pierwsze-nagranie">
+
+<h2>First recording</h2>
+<ol>
+<li>Click the red <strong>NEW RECORDING</strong> button (<kbd>Ctrl</kbd>+<kbd>N</kbd>).</li>
+<li>Paste the channel address (it starts with <code>https://</code>). If an address is on the clipboard, the program fills it in.</li>
+<li>Choose a time limit (0 = no limit) and a quality: best available, max 1080p or max 720p.</li>
+<li>Click “Record”. The recording appears in the <strong>Recordings in progress</strong> tab.</li>
+<li>When you are done, click <strong>SAVE</strong>. The file goes to the recordings folder and the <strong>Saved</strong> tab.</li>
+</ol>
+<h3>Buttons in a recording row</h3>
+<div class="tablewrap"><table>
+<tr><th>Button</th><th>Action</th></tr>
+<tr><td>PAUSE / RESUME</td><td>Pauses and resumes. Resuming starts a new part; on saving, the parts are joined into one file.</td></tr>
+<tr><td>STOP</td><td>Ends the recording.</td></tr>
+<tr><td>SAVE</td><td>Saves the finished recording to the recordings folder.</td></tr>
+<tr><td>SAVE TO…</td><td>The same, but you choose the file name and location.</td></tr>
+<tr><td>DELETE / CLOSE</td><td>Deletes the recording (after confirmation). If nothing was recorded, the button reads CLOSE.</td></tr>
+</table></div>
+<p><strong>Dropped connection.</strong> The program tries to reconnect every 10 seconds for about a minute. If the channel comes back, recording continues.</p>
+<p><strong>After all recordings finish</strong> you can choose at the bottom of the tab: do nothing, close the program, sleep, hibernate, shut down or sign out. This works when automatic saving is on.</p>
+
+</section>
+<section id="zakladki">
+
+<h2>Tabs</h2>
+<h3>Saved</h3>
+<ul>
+<li><strong>Views:</strong> list without thumbnails, list with thumbnails, tiles. The “Sort” list works in every view.</li>
+<li><strong>Selecting:</strong> the checkbox next to a name, <kbd>Ctrl</kbd>+click (single), <kbd>Shift</kbd>+click (range). Buttons act on the checked recordings, or on the clicked one if none is checked.</li>
+<li><strong>Play</strong> opens the file in your default player (double-click works too). <strong>Show in folder</strong> opens Explorer.</li>
+<li><strong>Convert to real MP4</strong> changes the container from TS to MP4 without re-encoding, so quality is unchanged. It helps when a file will not open in a player or editor.</li>
+<li><strong>Protect / unprotect:</strong> a protected recording is skipped by cleanup and cannot be deleted from disk until you remove the protection.</li>
+<li><strong>Remove from list</strong> keeps the file on disk. <strong>Remove from list and disk</strong> moves it to the Windows Recycle Bin (space is freed after you empty it).</li>
+<li><strong>Search and filters:</strong> the “Search” box, “Protected only”, a channel picker. “Clear” (or <kbd>Esc</kbd>) removes filters.</li>
+<li><strong>Blur thumbnails</strong> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) hides them when someone can see your screen.</li>
+<li><strong>Profile link:</strong> every recording shows the address of the channel or profile it was recorded from (a “Profile link” column in the list, an underlined link on a tile). Left-click opens the page in your browser. Right-click opens a menu: <em>Start recording from this channel</em>, <em>Copy address</em>, <em>Open link in browser</em>. Recordings made before the link was stored may show it empty; add the channel to Favourites and the program can find it by name.</li>
+</ul>
+<h3>Services</h3>
+<p>A list of popular sites that yt-dlp can record from, each with an “Open” button that opens the site in your browser. The list is a convenience only: what really works depends on yt-dlp and can change. Use the search box to filter the list. Under <strong>My services</strong> you can add your own entries (name and address) with “Add service…”, and edit or remove them later. Your entries are saved in <code>sites.json</code> and included in backups.</p>
+<h3>Favourites</h3>
+<p>A list of the channels you record most. The “Online” column shows whether a channel is live (checked every 3, 5 or 10 minutes, or on demand with <kbd>F5</kbd>). Each channel can have its own default time limit, quality and a note. <em>Record automatically when the channel goes online</em> starts a recording without you, as long as the program is running.</p>
+<h3>Scheduled</h3>
+<p>Recordings that start at a chosen time: once (with a date), daily or on selected weekdays. “Wait for the stream” retries every 30 seconds for the number of minutes you set. <strong>A schedule runs only while the program is running and the computer is on and awake.</strong> Consider enabling start with Windows and minimising to the tray.</p>
+<h3>Statistics</h3>
+<p>A summary of recordings: today, this week, this month and in total (count, size, time), and below it a table of channels starting with those that use the most space. From here you can also open <strong>Clean up old recordings</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>): choose criteria (age, or target free space), the program shows a proposal and deletes nothing until you confirm. Protected recordings are always skipped, and files go to the Recycle Bin.</p>
+
+</section>
+<section id="ustawienia">
+
+<h2>Settings</h2>
+<p>Open them with the “Settings” button at the top (<kbd>Ctrl</kbd>+<kbd>,</kbd>).</p>
+<ul>
+<li>Prevent the computer from sleeping while recording.</li>
+<li>Save recordings automatically when they finish (without asking).</li>
+<li>Check for yt-dlp updates at start (once a day) and install them automatically when nothing is recording.</li>
+<li>Check whether favourite channels are online every 3, 5 or 10 minutes.</li>
+<li>Free-space thresholds: warning (10 GB by default) and stop (1 GB by default). Below the stop threshold the program stops and saves recordings so the disk does not fill up.</li>
+<li>Sound when a recording ends: your own <code>recordings_end.wav</code> from the program folder, the built-in Peach Recorder sound, a system sound, or off. “Try it” plays the selected sound.</li>
+<li>Taskbar icon flashing and system notifications, including an optional notification when a favourite channel goes online (Settings → Notifications).</li>
+<li>When free space falls below the warning threshold, the program asks whether to keep recording or stop and save. Below the stop threshold it saves automatically.</li>
+<li>Check for new versions of Peach Recorder at start (once a day). If a newer version is published on GitHub, the program offers to open the download page. It never installs anything by itself.</li>
+<li>Automatic conversion to MP4 after saving (off by default).</li>
+<li>File name template, language and skin.</li>
+</ul>
+<h3>File name template</h3>
+<p>Placeholders: <code>{channel}</code>, <code>{date}</code> (YYYY-MM-DD), <code>{time}</code> (HH-MM-SS), <code>{year}</code>, <code>{month}</code>, <code>{day}</code>. The template must contain <code>{channel}</code> and <code>{date}</code> or <code>{time}</code>. Characters not allowed in file names are replaced with “_”, and if a file already exists the program appends “ (2)”, “ (3)” and so on. The template applies to newly saved recordings only.</p>
+<h3>Tray, autostart and privacy</h3>
+<ul>
+<li><strong>Minimise to tray:</strong> the program keeps running next to the clock. Right-click menu: Show window, New recording, Stop all recordings, Exit.</li>
+<li><strong>Start with Windows</strong>, optionally hidden in the tray right away.</li>
+<li><strong>Password</strong> at start (optionally also when restoring from the tray). It only prevents casual viewing inside the program; it does not encrypt recording files. If you forget it, delete <code>settings.json</code> (default settings return too).</li>
+</ul>
+
+</section>
+<section id="wyglad">
+
+<h2>Skins and language</h2>
+<p>In <strong>Settings → General</strong> you pick a skin from the list. The change applies as soon as you click “Save”.</p>
+<div class="tablewrap"><table>
+<tr><th>Skin</th><th>Description</th></tr>
+<tr><td>Peach Light</td><td>Light, with navy and a red accent. The default skin.</td></tr>
+<tr><td>Peach Dark</td><td>Dark version with a navy background and a red accent.</td></tr>
+<tr><td>Simple Light</td><td>The classic light Windows look.</td></tr>
+<tr><td>Simple Dark</td><td>The classic dark look in shades of grey.</td></tr>
+</table></div>
+<p>The “Night mode / Light mode” button in the top bar switches between the light and dark version of the same skin family. The navy window title bar is visible on Windows 11.</p>
+<p>You change the language (Polish, English, German, Ukrainian, Russian) in the same place. It applies immediately, with no restart, and recordings in progress are not interrupted.</p>
+
+</section>
+<section id="skroty">
+
+<h2>Keyboard shortcuts</h2>
+<div class="tablewrap"><table>
+<tr><th>Shortcut</th><th>Action</th></tr>
+<tr><th colspan="2">Everywhere</th></tr>
+<tr><td><kbd>F1</kbd></td><td>Program help</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td>Settings</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>5</kbd></td><td>Switch tab: in progress, Saved, Favourites, Scheduled, Statistics</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>New recording (in Favourites: new channel, in Scheduled: new schedule)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Stop all recordings in progress (with confirmation)</td></tr>
+<tr><td><kbd>F5</kbd></td><td>Refresh the tab and check who is online</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>Backup and data transfer</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td><td>Clean up old recordings</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>H</kbd></td><td>Blur / show thumbnails</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Search saved recordings</td></tr>
+<tr><th colspan="2">Saved tab</th></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td><td>Select all / deselect all</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>Play the clicked recording</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Show the file in its folder</td></tr>
+<tr><td><kbd>F2</kbd></td><td>Rename the file</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Remove from list (with confirmation; files stay on disk)</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Delete</kbd></td><td>Remove from list and disk (to the Recycle Bin, with confirmation)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Protect / unprotect the recording</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>M</kbd></td><td>Convert to MP4</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Add this recording’s channel to Favourites</td></tr>
+<tr><th colspan="2">Favourites and Scheduled tabs</th></tr>
+<tr><td><kbd>Enter</kbd></td><td>Favourites: record selected; Scheduled: edit the schedule</td></tr>
+<tr><td><kbd>F2</kbd></td><td>Edit the selected channel or schedule</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Delete the selected channel or schedule (with confirmation)</td></tr>
+</table></div>
+<p>When the cursor is in a text box, editing shortcuts (<kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Delete</kbd>, <kbd>Enter</kbd>) act on the text.</p>
+
+</section>
+<section id="dane">
+
+<h2>Files and backup</h2>
+<p>The program’s data lives in the program folder:</p>
+<div class="tablewrap"><table>
+<tr><th>File</th><th>Contents</th></tr>
+<tr><td><code>settings.json</code></td><td>Settings</td></tr>
+<tr><td><code>history.json</code></td><td>The list of saved recordings (not the video files)</td></tr>
+<tr><td><code>favorites.json</code></td><td>Favourite channels</td></tr>
+<tr><td><code>planned.json</code></td><td>Scheduled recordings</td></tr>
+<tr><td><code>sites.json</code></td><td>Your own services (Services tab)</td></tr>
+<tr><td><code>thumbnails</code></td><td>Cached thumbnails</td></tr>
+</table></div>
+<p>The recordings (video files) are in the recordings folder shown at the top of the window.</p>
+<h3>Backup and transfer</h3>
+<p><kbd>Ctrl</kbd>+<kbd>B</kbd> or Settings → “Backup…”. <strong>Export and import</strong> moves favourites and schedules in one file (on import you add to the lists, skipping duplicates, or replace them). A <strong>backup</strong> is a ZIP file with settings, favourites, schedules and history; it does not contain the recordings. After a restore the program closes to load the data. Start it again.</p>
+<p>To move the program to another computer: copy the program folder (with yt-dlp, ffmpeg and the JSON files) or use a backup.</p>
+
+</section>
+<section id="problemy">
+
+<h2>Troubleshooting</h2>
+<h3>The program does not record or shows an error</h3>
+<p>The program shows a “Probable cause” for common errors. For example, <em>error 403</em> means that the service rejected the connection: this is usually a block on the service’s side (it can happen for a while and then pass), not a fault of the program. Error 404 means the channel was not found (check the address), and error 429 means too many requests (wait a moment). Another frequent cause is that the site changed and yt-dlp needs an update. Click “yt-dlp update” at the top, wait for it to finish and try again. “Unsupported URL” means yt-dlp does not support the site or the address is wrong. If the channel is offline there is nothing to record: use favourites with automatic recording or a schedule that waits for the stream. The “Error details” button in a recording row shows the yt-dlp and ffmpeg messages.</p>
+<h3>The program says yt-dlp or ffmpeg is missing</h3>
+<p><code>yt-dlp.exe</code> and <code>ffmpeg.exe</code> (and preferably <code>ffprobe.exe</code>) must be in the same folder as the program. See <a href="#instalacja">Installation</a>.</p>
+<h3>No thumbnails</h3>
+<p>ffmpeg creates thumbnails in the background, so it takes a moment at first. Check that a view with thumbnails is selected and “Blur thumbnails” is off. A missing <code>ffprobe.exe</code> also makes them harder to create.</p>
+<h3>Space is still missing after deleting files</h3>
+<p>Files go to the Windows Recycle Bin. The space is freed once you empty it.</p>
+<h3>A schedule or automatic recording did not start</h3>
+<p>The program must be running, and the computer must not be asleep or switched off. Enable start with Windows and minimising to the tray.</p>
+<h3>A file cannot be renamed or deleted</h3>
+<p>It is probably open in another program (for example a player) or being converted to MP4. Close it and try again.</p>
+<h3>Windows or antivirus warns about the file</h3>
+<p>Peach Recorder is not digitally signed yet, so Windows (SmartScreen) may ask for confirmation and some antivirus programs flag such files as suspicious. You can run it by choosing “More info” → “Run anyway”. Download the program only from the official GitHub Releases page and compare the SHA-256 checksum given in the release notes with your file (<code>Get-FileHash .\PeachRecorder.exe -Algorithm SHA256</code> in PowerShell). If you prefer, you can build the program yourself from the source with <code>Zbuduj_exe.bat</code>.</p>
+<h3>A black window flashes when starting with Windows</h3>
+<p>When the program starts together with Windows, a console window may flash briefly. It does not affect recording.</p>
+
+</section>
+<section id="wazne">
+
+<h2>Important information</h2>
+<h3>What Peach Recorder is</h3>
+<p>Peach Recorder is a graphical front end (a program window) for two independent programs by other authors: yt-dlp and ffmpeg. It does not include or distribute them. Each user downloads them from the official sites. This way each program stays under its own licence and with its own authors, and you always have current versions.</p>
+<h3>Supported websites</h3>
+<p>It is yt-dlp, not Peach Recorder, that decides which sites are supported, and its authors maintain the current list: <a href="https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md" rel="noopener" target="_blank">list of supported sites</a>. The Services tab shows only a short selection of popular sites for convenience and does not promise that any of them will work. Peach Recorder does not encourage recording other people’s content.</p>
+<div class="note"><strong>You are responsible for what you record.</strong> Record only streams you have the right and permission to record (from the creator, the people appearing, and the site owner), and follow each site’s terms. Peach Recorder is not meant for bypassing the protection of paid or private streams.</div>
+<h3>Test version</h3>
+<p>Peach Recorder is released as a beta (test) version, without warranty. It is currently a PowerShell script packaged into an .exe file (with PS2EXE) and runs only on Windows. We are releasing it now to see how it performs and what errors users report. It may be rewritten in another technology in the future. Until then, your feedback will help choose the direction.</p>
+<h3>Unsigned .exe file</h3>
+<p>PeachRecorder.exe has no digital signature (a certificate costs money, and the program is at a test stage). Because of this, Windows (SmartScreen) or an antivirus program may flag it as unknown or suspicious, even though it does nothing beyond its described function. Download it only from the official place of publication and compare the file’s checksum with the one given in the release.</p>
+
+</section>
+<section id="licencje">
+
+<h2>Licences and notices</h2>
+<div class="note"><strong>Record only streams you have the right and permission to record.</strong> You are responsible for what you record, store and share, and for complying with the law and the terms of the sites you use.</div>
+<h3>Third-party components</h3>
+<p>Peach Recorder does not include or distribute them. You download them yourself, and each is covered by its own licence.</p>
+<div class="tablewrap"><table>
+<tr><th>Component</th><th>Licence</th><th>Download</th></tr>
+<tr><td>yt-dlp</td><td>Unlicense (the project’s own code). Executables also contain code under other licences, including GPLv3+; details in the project’s THIRD_PARTY_LICENSES.txt.</td><td><a href="https://github.com/yt-dlp/yt-dlp/releases/latest">github.com/yt-dlp/yt-dlp</a></td></tr>
+<tr><td>ffmpeg (gyan.dev builds)</td><td>GPLv3</td><td><a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev/ffmpeg/builds</a></td></tr>
+</table></div>
+<p>Peach Recorder is an independent project. It is not affiliated with or endorsed by the authors of yt-dlp or ffmpeg or by any site it may work with. Names and trademarks belong to their owners. The program is provided “as is”, without warranty.</p>
+<h3>Peach Recorder itself</h3>
+<p>Peach Recorder is free software released under the <strong>GNU General Public License v3.0</strong> (or later). The source code, the licence text and the documents below are in the project repository: <a href="https://github.com/Randroller79/PeachRecorder">github.com/Randroller79/PeachRecorder</a>.</p>
+<ul>
+<li><a href="https://github.com/Randroller79/PeachRecorder/blob/main/DISCLAIMER.md">Disclaimer</a></li>
+<li><a href="https://github.com/Randroller79/PeachRecorder/blob/main/THIRD_PARTY_NOTICES.md">Third-party software and notices</a></li>
+<li><a href="https://github.com/Randroller79/PeachRecorder/issues">Report a problem or suggest an idea</a></li>
+</ul>
+
+</section>
+</main>
+</div>
+<footer>
+This documentation covers Peach Recorder 0.9.0 (beta).
+</footer>
+</body>
+</html>
